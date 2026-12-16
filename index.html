@@ -35,6 +35,10 @@ a{color:inherit}
 .nav a,.sw a{flex:none;font:400 13px/1 var(--tx);letter-spacing:.06em;text-transform:uppercase;color:var(--red);text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}
 .nav a:hover,.nav a.on{border-color:var(--red)}
 .sw{display:flex;gap:18px;flex:none;margin-left:auto}
+.ext{flex:none;font:400 13px/1 var(--tx);color:var(--red);text-decoration:none;padding:7px 0 7px 16px;border-left:1px solid rgb(242 233 219 / .35)}
+.ext:hover{text-decoration:underline;text-underline-offset:3px}
+.ext:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media (max-width:420px){.top .in{gap:12px}.sw{gap:14px}.ext{font-size:12px;padding-left:12px}}
 .sw a[aria-current]{font-weight:700;border-color:var(--red)}
 .nav a:focus-visible,.sw a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .sw a{display:flex;padding:7px 0}
@@ -47,6 +51,7 @@ a{color:inherit}
 <header class="top"><div class="in">
   <a class="brand" href="#home" aria-label="The Terrace, back to top"><img src="logo-cream.png" alt="The Terrace"></a>
   <div class="sw" role="group" aria-label="Choose menu"><a href="#drinks" data-v="drinks" aria-label="Drinks"><span class="roll" aria-hidden="true"><span style="--i:0">D</span><span style="--i:1">r</span><span style="--i:2">i</span><span style="--i:3">n</span><span style="--i:4">k</span><span style="--i:5">s</span></span></a><a href="#food" data-v="food" aria-label="Food"><span class="roll" aria-hidden="true"><span style="--i:0">F</span><span style="--i:1">o</span><span style="--i:2">o</span><span style="--i:3">d</span></span></a></div>
+  <a class="ext" href="https://www.24blvd.com" target="_blank" rel="noopener">24blvd.com</a>
 </div></header>
 
 <style>
