@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Terrace Menu · Late edition</title>
+<meta name="claude:search" content="Drinks and food menu website for The Terrace bar in an editorial travel-magazine style: cream paper, tomato-red condensed serif headlines, film-toned rounded photos, a handwritten note and a sideways-scrolling row of featured cocktails and plates. Switch between drinks and food; cocktails, spirits, wine, sake, beer and dishes from Italian, Spanish and Japanese kitchens with prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:wght@500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Homemade+Apple&display=swap">
+<style>
+/* Plan: "late checkout" editorial travel journal. Cream paper leads, tomato red is the single ink for display type, warm brown for body. Condensed serif heads, small-caps serif nav, handwritten notes, rounded film-toned photos. */
+:root{color-scheme:light;--bg:#F2E9DB;--card:#DCDDC8;--red:#5B1A30;--ink:#3E422D;--soft:#6B6D54;--rule:rgb(91 26 48 / .28);--olive:#3E422D;--sage:#B4B795;--hd:'Libre Caslon Condensed','Playfair Display',Georgia,serif;--tx:'Libre Caslon Text',Georgia,serif;--hand:'Homemade Apple',cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--tx);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#3F422F;z-index:30}
+.in{max-width:1320px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+img{display:block;max-width:100%}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#3F422F;--red:#F2E9DB}
+.top .in{display:flex;align-items:center;gap:16px;min-height:60px}
+.brand{flex:none;display:block}
+.brand img{height:40px;width:auto}
+.brand:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.snav{border-top:1px solid var(--rule);margin-top:34px}
+.nav{display:flex;gap:14px 40px;flex-wrap:wrap;padding-block:22px 18px}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font-size:16px!important}
+.nav a,.sw a{flex:none;font:400 13px/1 var(--tx);letter-spacing:.06em;text-transform:uppercase;color:var(--red);text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}
+.nav a:hover,.nav a.on{border-color:var(--red)}
+.sw{display:flex;gap:18px;flex:none;margin-left:auto}
+.sw a[aria-current]{font-weight:700;border-color:var(--red)}
+.nav a:focus-visible,.sw a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.sw a{display:flex;padding:7px 0}
+.roll{--lh:1.25em;display:flex;height:var(--lh);line-height:var(--lh);overflow:hidden}
+.roll span{display:block;text-shadow:0 var(--lh) currentColor;transition:transform .5s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--i)*28ms)}
+.sw a:focus-visible .roll span{transform:translateY(calc(-1 * var(--lh)))}
+@media (hover:hover){.sw a:hover .roll span{transform:translateY(calc(-1 * var(--lh)))}}
+@media (max-width:760px){.brand img{height:30px}.nav{gap:10px 24px}.nav a{font-size:14px!important}}
+</style>
+<header class="top"><div class="in">
+  <a class="brand" href="#home" aria-label="The Terrace, back to top"><img src="logo-cream.png" alt="The Terrace"></a>
+  <div class="sw" role="group" aria-label="Choose menu"><a href="#drinks" data-v="drinks" aria-label="Drinks"><span class="roll" aria-hidden="true"><span style="--i:0">D</span><span style="--i:1">r</span><span style="--i:2">i</span><span style="--i:3">n</span><span style="--i:4">k</span><span style="--i:5">s</span></span></a><a href="#food" data-v="food" aria-label="Food"><span class="roll" aria-hidden="true"><span style="--i:0">F</span><span style="--i:1">o</span><span style="--i:2">o</span><span style="--i:3">d</span></span></a></div>
+</div></header>
+
+<style>
+.hero{padding-block:22px 10px}
+.frame{position:relative;border-radius:22px;overflow:hidden;height:min(78vh,720px);min-height:460px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--card)}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(242 233 219 / .94) 0%,rgb(242 233 219 / .72) 38%,rgb(242 233 219 / 0) 66%);pointer-events:none}
+.ht{position:absolute;left:0;right:0;top:0;z-index:2;text-align:center;padding:clamp(26px,5vw,60px) 20px 0}
+.ht h1{margin:0;font:600 clamp(64px,13vw,190px)/.82 var(--hd);color:var(--red);letter-spacing:-.01em}
+.ht h1 img{width:min(560px,74vw);height:auto;margin:0 auto}
+.ht p{margin:16px auto 0;font:400 clamp(13px,1.5vw,19px)/1.3 var(--tx);letter-spacing:.06em;text-transform:uppercase;color:var(--red);max-width:44ch}
+.note{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(14px,3vw,34px);z-index:2;font:400 clamp(18px,2.2vw,28px)/1.1 var(--hand);color:#FBEFE0;transform:rotate(-8deg);text-shadow:0 1px 10px rgb(0 0 0 / .35)}
+@media (max-width:700px){.frame{grid-template-columns:minmax(0,1fr);height:76vh}.frame img:not(:first-child){display:none}}
+</style>
+<section class="hero in" id="home">
+  <div class="frame" id="hf"></div>
+</section>
+
+<style>
+.feat{padding-block:48px 20px}
+.fh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:26px}
+.fh h2{margin:0;font:600 clamp(44px,6.4vw,92px)/.9 var(--hd);color:var(--red)}
+.fh span{font:400 17px/1.3 var(--tx);color:var(--red)}
+.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.row figure{margin:0;flex:none;scroll-snap-align:start;width:clamp(200px,24vw,300px)}
+.row figure:nth-child(3n+2){width:clamp(260px,34vw,460px)}
+.row img{width:100%;height:clamp(260px,30vw,400px);object-fit:cover;border-radius:16px}
+.row figcaption{margin-top:12px;font:400 12px/1.45 var(--tx);letter-spacing:.06em;text-transform:uppercase;color:var(--red);text-align:center}
+.ctl{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.ctl button{appearance:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--red);background:transparent;color:var(--red);font:400 20px/1 var(--tx);cursor:pointer}
+.ctl button:hover{background:var(--red);color:var(--bg)}
+.ctl button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+</style>
+
+
+<style>
+.sec{padding-block:56px 40px;border-top:1px solid var(--rule)}
+.r-beso,.r-hone,.r-mama{color:var(--ink)}.r-beso,.r-hone,.r-mama,.r-desserts{border-top:0}
+.r-beso{background:#5B1A30;--red:#F2E9DB;--ink:#F2E9DB;--soft:#DCC6C2;--rule:rgb(242 233 219 / .26);--card:#6A2840}
+.r-hone{background:#3F422F;--red:#F2E9DB;--ink:#F2E9DB;--soft:#C9C9AE;--rule:rgb(242 233 219 / .22);--card:#4B4F3B}
+.r-mama{background:#B4B795;--red:#5B1A30;--ink:#2F3222;--soft:#45483A;--rule:rgb(91 26 48 / .3);--card:#C5C7A9}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:30px}
+.sh h2{margin:0;font:600 clamp(40px,5.6vw,80px)/.9 var(--hd);color:var(--red)}
+.sh p{margin:0;font:italic 400 17px/1.3 var(--tx);color:var(--red)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px 64px;align-items:start}
+.blk{margin-bottom:26px;break-inside:avoid}
+.blk header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--red);margin-bottom:4px}
+.blk h3{margin:0;font:600 28px/1 var(--hd);color:var(--red)}
+.ch,.pr{display:flex;flex:none}
+.ch span,.pr b{width:var(--cw,62px);text-align:right}
+.ch span{font:400 10.5px/1.2 var(--tx);letter-spacing:.08em;text-transform:uppercase;color:var(--red);white-space:pre-line}
+.blk ul{list-style:none;margin:0;padding:0}
+.blk li{padding:9px 0;border-bottom:1px solid var(--rule)}
+.ln{display:flex;align-items:baseline;gap:10px;font:400 14px/1.35 var(--tx);letter-spacing:.05em;text-transform:uppercase}
+.ln>span:first-child{flex:1}
+#v-food .card h4,#v-food .ln>span:first-child{font-weight:700}
+.pr b{font:700 14px/1 var(--tx);letter-spacing:.02em;font-variant-numeric:lining-nums tabular-nums}
+.pr b:empty::before{content:'\00a0'}
+.blk small{display:block;margin-top:3px;font:italic 400 14px/1.45 var(--tx);color:var(--soft);max-width:52ch}
+.ic{display:inline-flex;width:20px;height:20px;color:var(--red);vertical-align:-4px;margin-right:5px}
+.ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bdg{display:inline-block;font:italic 400 12.5px/1.2 var(--tx);color:var(--red);margin-right:8px;vertical-align:1px}
+.subi+.subi{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.card .tgs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 2px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 26px;padding-block:4px 30px;font:400 12px/1 var(--tx);letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.legend span{display:inline-flex;align-items:center}
+.tg{font:400 10px/1 var(--tx);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--red);border:1px solid var(--rule);border-radius:999px;padding:3px 7px;margin-right:6px;display:inline-block;vertical-align:1px}
+.sub .hrs{float:right;margin-top:8px;font:italic 400 17px/1.2 var(--tx);color:var(--red)}
+@media (max-width:600px){.sub .hrs{float:none;display:block;margin-top:8px}}
+.sub{margin:6px 0 16px;font:600 28px/1 var(--hd);color:var(--red);padding-bottom:8px;border-bottom:1px solid var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:26px 18px;margin-bottom:40px}
+.card{margin:0}
+.card .ph{border-radius:16px;overflow:hidden;background:var(--card);aspect-ratio:4/5}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card.btl .ph{position:relative}
+.card.btl .ph img{position:absolute;left:0;top:7%;width:100%;height:86%;object-fit:contain;filter:none}
+.card figcaption{margin-top:12px;text-align:center}
+.card h4{margin:0;font:400 12.5px/1.45 var(--tx);letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.card .p{display:block;margin-top:4px;font:700 13px/1.4 var(--tx);color:var(--ink);white-space:pre-line}
+.card .d{display:block;margin-top:4px;font:italic 400 13.5px/1.45 var(--tx);color:var(--soft)}
+.card .tgs{margin-top:6px}
+.blk.tl ul{columns:2 320px;column-gap:64px}
+.blk.tl li{break-inside:avoid}
+.blk.ot{max-width:620px;--cw:70px}
+@media (max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}}
+</style>
+<div class="in snav"><nav class="nav" id="nav" aria-label="Menu sections"></nav></div>
+<main id="v-drinks"></main>
+<main id="v-food" hidden></main>
+
+<style>
+.end{background:var(--olive);color:var(--bg);padding-block:64px 56px;margin-top:40px}
+.flogo{width:min(320px,60vw);height:auto;margin-bottom:34px}
+.end h2{margin:0;font:600 clamp(56px,10vw,150px)/.85 var(--hd);color:var(--bg)}
+.end .hand{font:400 clamp(18px,2vw,26px)/1.2 var(--hand);color:var(--sage);transform:rotate(-5deg);display:inline-block;margin:18px 0 0 8px}
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-top:48px}
+.visit span{display:block;font:400 12px/1 var(--tx);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin-bottom:12px}
+.visit p{margin:0 0 6px;font:400 17px/1.5 var(--tx)}
+.visit a{color:var(--bg)}
+.end .fine{margin-top:44px;font:italic 400 14px/1.5 var(--tx);color:var(--sage)}
+</style>
+<footer class="end"><div class="in">
+  <img class="flogo" src="logo-cream.png" alt="The Terrace">
+  <h2>see you up top</h2>
+  <span class="hand">drinks under the sky ♡</span>
+  <div class="visit">
+    <div><span>Address</span><p>The Davis Bangkok Hotel<br>Main Wing Building<br>88 Sukhumvit Soi 24, Bangkok</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Davis+Bangkok+Sukhumvit+24">Open in Google Maps</a></p></div>
+    <div><span>Opening hours</span><p>Every day<br>10:00 – 01:30</p></div>
+    <div><span>Parking</span><p>Self-parking at The Davis Bangkok</p></div>
+  </div>
+  <p class="fine">Prices are subject to a 10% service charge and applicable taxes. Please drink responsibly.</p>
+</div></footer>
+
+<script src="food.js"></script>
+<script>
+{
+const S=[
+ {id:'cocktails',t:'Cocktails',s:'Signatures & classics',c:'',
+  b:[
+  {t:'Signature cocktails',r:[['Rapture','450'],['Sabai Sabai','450'],['Negrotony','450'],['Secret Garden','450'],['240 km/h','450'],['Mi Alero','450'],['Sea of Love','450']]},
+  {t:'Classic cocktails',r:[['Red Bull Vodka','420'],['Whisky Sour','420'],['Moscow Mule','420'],['Pisco Sour','420'],['Mojito','420'],['Long Island Iced Tea','420'],['Piña Colada','420']]},
+  {t:'Spirit forward',r:[['Negroni','450'],['Boulevardier','450'],['Vodka / Gin Martini','450'],['Old Fashioned','450'],['Manhattan','450'],['Teremana Marga Tower (1L)','1,700']]},
+  {t:'Highballs',c:['Tower\n2.5 L'],r:[['Suntory Toki Highball','2,500'],['Suntory Highball','2,700'],['Jim Beam Highball','2,700'],['Chivas 12 YR Highball','2,700']]}]},
+ {id:'spirits',t:'Spirits',s:'By the glass or bottle',c:'s-y',b:[
+  {t:'Gin',c:['Glass','Bottle'],r:[['Bombay','400','3,800'],['Roku Gin','400','3,800'],['Tanqueray 10','420','3,900'],["Hendrick's Gin",'420','4,000'],["Hendrick's Another Gin",'420','4,000'],['Monkey 47','440','4,500'],['No. 3 London Dry Gin','490','4,500']]},
+  {t:'Vodka',c:['Glass','Bottle'],r:[['Grey Goose','420','3,900'],['Belvedere Vodka','420','3,900'],['Beluga Vodka','','4,000'],['Grey Goose Altius','','15,900']]},
+  {t:'Tequila',c:['Glass','Bottle'],r:[['818 Blanco','','4,900'],['Don Julio Blanco','490','5,500'],['Teremana Blanco','550','5,500'],['Teremana Reposado','','5,900'],['818 Reposado','','6,000'],['Don Julio Reposado','','6,500'],['Teremana Añejo','','6,900'],['Clase Azul Reposado','','25,900'],['Don Julio 1942','','27,900']]},
+  {t:'Bourbon',c:['Glass','Bottle'],r:[['Jim Beam','420',''],['Bulleit Bourbon','420','4,500'],["Maker's Mark",'450','4,900']]},
+  {t:'Brandy & cognac',c:['Glass','Bottle'],r:[['Regency 500 ML','','2,100'],['Martell VSOP','450','5,400'],['Hennessy VSOP','450','5,800'],['Hennessy XO','','17,900']]},
+  {t:'Whisky',c:['Glass','Bottle'],r:[['Monkey Shoulder','400','3,900'],['Suntory Toki Whisky','400','3,900'],['Chivas 12 YR','420','4,000'],['JW. Gold Label','490','4,500'],['Chivas Regal 18 YR','','7,900'],['Hibiki Harmony','','9,900'],['JW. Blue Label','','19,900']]},
+  {t:'Single malt',c:['Glass','Bottle'],r:[['Glenfiddich 12 YR','400','4,500'],['Balvenie 12 YR','','6,900'],['Glenfiddich 15 YR','','7,500'],['The Macallan 12 YR','','11,000'],['The Macallan 15 YR','','16,900'],['The Macallan 18 YR','','45,900']]}]},
+ {id:'bubbles',t:'Bubbles',s:'Champagne & zero',c:'s-p',b:[
+  {t:'Champagne',c:['Bottle'],r:[['Desir Champagne Brut','4,000'],['Moët & Chandon Brut Impérial','5,900'],['Louis Roederer Cristal','19,900'],['Dom Pérignon (Luminous)','23,900'],['Armand de Brignac Brut Gold','24,900'],['Dom Pérignon Rosé (Luminous)','43,900']]},
+  {t:'Wine 0%',c:['Bottle'],r:[['Leitz Zero Riesling 0% (white)','2,200'],['Leitz Zero Pinot Noir 0% (red)','2,200'],['Noughty Sparkling Chardonnay 0%','2,500'],['Noughty Sparkling Rosé 0%','2,500']]}]},
+ {id:'wine',t:'Wine',s:'Sparkling, white, red',c:'',wg:[
+  ['Sparkling wine',[['','Louis Perdrier Brut','2,200 / bottle','louis-perdrier-brut'],['','Louis Perdrier Rosé','2,200 / bottle','louis-perdrier-rose']]],
+  ['White wine',[['','Espania Macabeo Verdejo','400 / glass|2,000 / bottle','espania-macabeo-verdejo'],['','Reguta Prediale Trevenezie, 2023','420 / glass|2,500 / bottle','reguta-prediale-trevenezie-2023'],['','Contrapunto Albariño','2,600 / bottle','contrapunto-albarino'],['Rosé','Gerard Bertrand Art de Vivre Languedoc AOP','3,700 / bottle','gerard-bertrand-art-de-vivre-languedoc-aop-rouge'],['','Gerard Bertrand Art de Vivre Languedoc AOP Blanc','3,900 / bottle','gerard-bertrand-art-de-vivre-languedoc-aop-blanc'],['','Domaine Daniel Dampt & Fils Chablis AOC','3,900 / bottle','domaine-daniel-dampt-fils-chablis-aoc']]],
+  ['Red wine',[['','Espania Tempranillo','400 / glass|2,200 / bottle','espania-tempranillo'],['','Reguta Carant 2020','420 / glass|2,600 / bottle','reguta-carant-2020'],['','Gran Sello Tempranillo','2,800 / bottle','gran-sello-tempranillo'],['','Quattronotti Appassimento, 2023','3,950 / bottle','quattronotti-appassimento-2023'],['','Gerard Bertrand Art de Vivre Languedoc AOP Rouge','3,950 / bottle','gerard-bertrand-art-de-vivre-languedoc-aop-rouge-2']]]]},
+ {id:'spanish',t:'Spanish',s:'Wine, sangría, mezcal',c:'s-m',wg:[
+  ['Spanish wine',[['Red','Viña Zorzal Garnacha','2,000 / bottle','vina-zorzal-garnacha'],['Red','López de Haro Reserva Rioja','490 / glass|2,400 / bottle','lopez-de-haro-reserva-rioja'],['Red','Pago de Carraovejas','4,400 / bottle','pago-de-carraovejas'],['White','Guaxa Albariño','480 / glass|2,200 / bottle','guaxa-albarino'],['White','Manzanilla Barbiana','2,400 / bottle','manzanilla-barbiana'],['Sparkling','Noche y Día Brut Nature','450 / glass|2,200 / bottle','noche-y-dia-brut-nature']]],['Gin & tonic',[['The gin from Ibiza','Bes Gin','500 / glass','bes-gin']]]],
+  b:[
+  {t:'Spanish cocktails',c:['Glass','Jug'],r:[['Red Sangría','420','2,100',{d:'House-made red sangría with fresh fruit and citrus.'}],['Cava Sangría','420','2,100',{d:'Sparkling cava sangría. Fresh, fruity and refreshing.'}],['Pacharán Baines','450','2,600',{d:'Traditional Spanish sloe berry liqueur, smooth and lightly sweet.'}],['Vermut Goyesco','450','2,700',{d:'Spanish red vermouth with herbal aromas and a bittersweet finish.'}]]},
+  {t:'Mezcal',c:['Shot','Spicy\nmarg.','Paloma'],w:58,r:[['400 Conejos','450','500','500'],['La Travesía','490','590','590']]},
+  {t:'Spanish beer',c:['Bottle'],r:[['Estrella Galicia','300']]}]},
+ {id:'korean',t:'Korean',s:'Soju & soju mixes',c:'s-y',b:[
+  {t:'Soju',c:['Bottle'],r:[['Jinro Is Back','490'],['Jinro Chamisul Fresh','490'],['Jinro Chamisul Original','490'],['Jinro Plum','490'],['Jinro Lemon','490'],['Jinro Strawberry','490'],['Jinro Peach','490'],['Jinro Green Grape','490']]},
+  {t:'Soju mixes',c:['Glass','Jar'],r:[['Soju peach, strawberry, jelly','490','990'],['Soju melon, Midori, jelly, elder tonic','490','990'],['Soju plum, soda, jelly','490','990'],['Soju strawberry, lemonade','490','990'],['Soju fresh, Yakult, blueberry, jelly','490','990']]},
+  {t:'Korean beer',c:['Bottle'],r:[['Terra Beer','280'],['Cass Beer','280']]}]},
+ {id:'japanese',t:'Japanese',s:'Sake by the glass, 300 ml or 720 ml',c:'',b:[
+  {t:'Sake',c:['Glass','300 ml','720 ml'],w:58,wide:1,r:[['Dewazakura Junmai Ginjo','360','900','2,200',{d:'Medium-dry · floral aroma · pairs with grilled fish, chicken'}],['Fukuju Junmai Ginjo','360','1,000','2,200',{d:'Dry · clean and refreshing · pairs with sushi, seafood'}],['Dassai 45','','1,200','2,750',{d:'Medium · easy drinking · pairs with tempura, fried dishes'}],['Kamoshibito Kuheiji Human','','','2,800',{d:'Dry · structured and refined · pairs with premium sashimi, aged fish'}],['Mikotsuru Junmai Ginjo Sankeinishiki','','','2,800',{d:'Dry · sharp and clean · pairs with grilled dishes, seafood'}],['Houraisen Junmai Daiginjo Kuu Nama','','','2,900',{d:'Medium · fresh and juicy · pairs with oysters, fresh seafood'}],['Shichihonyari Junmai Wataribune','','','2,950',{d:'Dry · rice-forward umami · pairs with yakitori, grilled meats'}],['Gozenshu Togai Omachi 50 Nama','','','3,200',{d:'Medium-dry · fresh and complex · pairs with sashimi, seafood'}]]}]},
+ {id:'beer',t:'Beer & soft',s:'Draft, bottles, towers pour 3 litres',c:'s-p',b:[
+  {t:'Draft beer',c:['½ pint','1 pint','Tower\n3 L'],w:58,r:[['Singha','280','320','2,000'],['Hoegaarden Rosée','300','450','2,600'],['Stella','300','450','2,600'],['Guinness','300','450','2,600']]},
+  {t:'Paulaner on draft',c:['1 pint','1 L','Tower\n3 L'],w:58,r:[['Paulaner Oktoberfest','450','800','2,600'],['Paulaner Weissbier','450','800','2,600']]},
+  {t:'Beer',c:['Bottle'],r:[['Kirin','280'],['Corona','280'],['Peroni','280'],['Stella Artois','280'],['Budweiser','280'],['Hoegaarden','320']]},
+  {t:'Soft drinks',r:[['Coke / Coke Zero / Sprite','100'],['Water','100'],['Soda water','100'],['Ginger ale','100'],['Acqua Panna','120'],['Ice bucket','120'],['S.Pellegrino tonic water','140'],['S.Pellegrino sparkling water','140'],['Red Bull','140'],['Juice: apple, lime, orange, cranberry','140'],['Organic coconut (raw)','140']]},
+  {t:'Energy',r:[['Red Bull Energy Drink','150'],['Red Bull Sugarfree','150']]},
+  {t:'Snacks',r:[['Popcorn','140']]}]}
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rowL=r=>{const d=r.find(x=>typeof x==='object');const p=r.slice(1).filter(x=>typeof x!=='object');return `<li><div class="ln"><span>${e(r[0])}</span><span class="pr">${p.map(x=>`<b>${e(x)}</b>`).join('')}</span></div>${d?`<small>${e(d.d)}</small>`:''}</li>`};
+const blk=b=>`<div class="blk"${b.wide?` style="grid-column:1/-1;--cw:${b.w}px"`:b.w?` style="--cw:${b.w}px"`:''}><header><h3>${e(b.t)}</h3><div class="ch">${(b.c||[]).map(c=>`<span>${e(c)}</span>`).join('')}</div></header><ul>${b.r.map(rowL).join('')}</ul></div>`;
+const btl=x=>`<figure class="card btl"><div class="ph"><img src="img/${x[3]}.webp" alt="${e(x[1])}" loading="lazy"></div><figcaption><h4>${x[0]?e(x[0])+' · ':''}${e(x[1])}</h4><span class="p">${x[2].split('|').map(e).join(' · ')}</span></figcaption></figure>`;
+document.getElementById('v-drinks').innerHTML=S.map(s=>`<section class="sec" id="${s.id}"><div class="in"><div class="sh"><h2>${e(s.t.toLowerCase())}</h2><p>${e(s.s)}</p></div>${s.wg?s.wg.map(g=>`<h3 class="sub">${e(g[0])}</h3><div class="grid">${g[1].map(btl).join('')}</div>`).join(''):''}${s.b?`<div class="cols">${s.b.map(blk).join('')}</div>`:''}</div></section>`).join('');
+const IC={Veg:'<path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z"/><path d="M5 19l8-8"/>',Spicy:'<path d="M16 8c1 6-4 11-12 11 5-3 7-7 8-11"/><path d="M12 8c1-1.5 3-1.5 4 0 0-2.5 1-4 3.5-4"/>',Pork:'<circle cx="12" cy="13" r="7"/><ellipse cx="12" cy="15.2" rx="3" ry="2"/><path d="M6.6 8.2 5 3.8l4.2 2.4M17.4 8.2 19 3.8l-4.2 2.4"/><circle cx="9" cy="11" r=".6" fill="currentColor"/><circle cx="15" cy="11" r=".6" fill="currentColor"/>',Seafood:'<path d="M2.5 12c3.5-5.5 10.5-6 14.5 0-4 6-11 5.5-14.5 0z"/><path d="M17 12l4.5-3.5v7z"/><circle cx="7.5" cy="11" r=".9" fill="currentColor"/>',Nuts:'<path d="M6 10.5h12c0 5.5-3 9.5-6 9.5s-6-4-6-9.5z"/><path d="M4.8 10.5C5.8 7.5 8.6 6 12 6s6.2 1.5 7.2 4.5z"/><path d="M12 6V3"/>'};
+const ico=(x,cls='ic')=>`<span class="${cls}" role="img" aria-label="${e(x)}" title="${e(x)}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[x]}</svg></span>`;
+const tg=t=>t.map(x=>IC[x]?ico(x):`<span class="bdg">${e(x)}</span>`).join('');
+const legend=`<div class="in legend" aria-label="Key">${Object.keys(IC).map(k=>`<span>${ico(k)}${e(k==='Veg'?'Vegetarian':k==='Pork'?'Contains pork':k==='Nuts'?'Contains nuts':k)}</span>`).join('')}</div>`;
+const one=(n,p,d)=>`<h4>${e(n)}</h4><span class="p">${e(p||'Ask')}</span>${d?`<span class="d">${e(d)}</span>`:''}`;
+const dish=i=>`<figure class="card"><div class="ph"><img class="film" src="${e(i[4])}" alt="${e(i[0])}" loading="lazy"></div><figcaption>${i[5]?i[5].map(s=>`<div class="subi">${one(s[0],s[1],s[2])}</div>`).join(''):one(i[0],i[1],i[2])}${i[3].length?`<div class="tgs">${tg(i[3])}</div>`:''}</figcaption></figure>`;
+const trow=i=>`<li><div class="ln"><span>${e(i[0])}</span><span class="pr"><b>${e(i[1]||'Ask')}</b></span></div>${(i[3].length||i[2])?`<small>${tg(i[3])}${e(i[2])}</small>`:''}</li>`;
+document.getElementById('v-food').innerHTML=FOOD.map(k=>`<section class="sec r-${k.id}" id="${k.id}"><div class="in"><div class="sh"><h2>${e(k.t.toLowerCase())}</h2><p>${e(k.cu)} · ${e(k.bl)}</p></div>${k.secs.map(sc=>{const ph=sc.i.filter(i=>i[4]),tx=sc.i.filter(i=>!i[4]);return `${sc.t?`<h3 class="sub">${e(sc.t)}${sc.n?`<span class="hrs">${e(sc.n)}</span>`:''}</h3>`:''}${sc.tb?`<div class="blk ot"><header><span></span><div class="ch">${sc.tb.c.map(c=>`<span>${e(c)}</span>`).join('')}</div></header><ul>${sc.tb.r.map(rowL).join('')}</ul></div>`:''}${ph.length?`<div class="grid">${ph.map(dish).join('')}</div>`:''}${tx.length?`<div class="blk tl"><ul>${tx.map(trow).join('')}</ul></div>`:''}`}).join('')}</div></section>`).join('');
+const pick=(names)=>{const all=FOOD.flatMap(k=>k.secs.flatMap(s=>s.i));return names.map(n=>all.find(i=>i[0].toUpperCase().startsWith(n))).filter(Boolean)};
+const FEAT={
+ drinks:{h:'featured signatures',s:'made only here, 450 each',hero:['negrotony','mi-alero','sea-of-love'].map(x=>`img/${x}.jpg`),items:[['Rapture','rapture'],['Sabai Sabai','sabai-sabai'],['Negrotony','negrotony'],['Secret Garden','secret-garden'],['240 km/h','240-km-h'],['Mi Alero','mi-alero'],['Sea of Love','sea-of-love']].map(x=>[x[0]+' · 450',`img/${x[1]}.jpg`]),t:'drinks and plates under the open sky on sukhumvit 24',note:'scroll down for a drink'},
+ food:{h:'featured plates',s:'from Amore, Beso Beso and Hone',hero:null,items:null,t:'italian, spanish and japanese plates under the open sky',note:'scroll down to eat'}};
+const fp=pick(['WAGYU BEEF & ARRABBIATA','ROMAN CARBONARA','SALMON CRUDO','SELECCIÓN DE IBÉRICOS','TACO DE QUESABIRRIA','ARROZ SECO DE MARISCO','KUSHIYAKI 8','WAGYU FOIE GRAS ROLL','MISO BLACK COD','AMORE TIRAMISU']);
+FEAT.food.items=fp.map(i=>[i[0]+' · '+i[1],i[4]]);FEAT.food.hero=pick(['SALMON CRUDO','ROMAN CARBONARA','ARROZ SECO DE MARISCO']).map(i=>i[4]);
+const nav=document.getElementById('nav'),VIEWS={drinks:S,food:FOOD},ids=v=>VIEWS[v].map(x=>x.id);
+let view='',links=[];
+const io=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}},{rootMargin:'-45% 0px -50% 0px'});
+function show(v){if(v===view)return;view=v;const F=FEAT[v];
+ document.getElementById('v-drinks').hidden=v!=='drinks';document.getElementById('v-food').hidden=v!=='food';
+ document.querySelectorAll('.sw a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.getElementById('hf').innerHTML=F.hero.map((s,i)=>`<img class="film" src="${e(s)}" alt="" ${i?'loading="lazy"':''}>`).join('')+`<div class="ht"><h1><img src="logo-plum.png" alt="The Terrace"></h1><p>${e(F.t)}</p></div><span class="note">${e(F.note)}</span>`;
+ document.title='The Terrace '+(v==='food'?'Food':'Drinks');
+ nav.innerHTML=VIEWS[v].map(s=>`<a href="#${s.id}">${e(s.t)}</a>`).join('');links=[...nav.querySelectorAll('a')];
+ io.disconnect();ids(v).forEach(id=>io.observe(document.getElementById(id)));}
+function route(){const h=location.hash.slice(1);if(h==='food'||ids('food').includes(h)){show('food');if(h==='food')scrollTo(0,0)}else{show('drinks');if(h==='drinks')scrollTo(0,0)}}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
