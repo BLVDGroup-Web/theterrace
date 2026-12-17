@@ -1,0 +1,68 @@
+name: Sync from 24 BLVD menu
+
+# Every few minutes: read the live 24 BLVD menu (24blvd.menu.24blvd.com) and bring
+# The Terrace in step. Drinks mirror 24 BLVD; the Terrace's dishes follow 24 BLVD
+# prices and names. The rules live in .github/sync/sync.mjs.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-24blvd
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        run: npm ci --prefix .github/sync --no-audit --no-fund
+
+      - name: Read the 24 BLVD menu
+        run: |
+          t=$(date +%s)
+          curl -fsSL --retry 3 --retry-delay 5 -o "$RUNNER_TEMP/drinks.html" "https://24blvd.menu.24blvd.com/drinks.html?sync=$t"
+          curl -fsSL --retry 3 --retry-delay 5 -o "$RUNNER_TEMP/food.html" "https://24blvd.menu.24blvd.com/food.html?sync=$t"
+
+      - name: Bring The Terrace in step
+        run: node .github/sync/sync.mjs --drinks "$RUNNER_TEMP/drinks.html" --food "$RUNNER_TEMP/food.html" --site . --state .github/sync/state.json --log "$RUNNER_TEMP/changes.txt"
+
+      - name: Publish
+        id: push
+        run: |
+          git add index.html food.js img .github/sync/state.json
+          if git diff --cached --quiet; then echo "Nothing new on 24 BLVD."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -F "$RUNNER_TEMP/changes.txt"
+          for i in 1 2 3; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then echo "pushed=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          exit 1
+
+      - name: Rebuild the site
+        if: steps.push.outputs.pushed == 'yes'
+        continue-on-error: true
+        run: |
+          curl -fsS -X POST -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" > /dev/null
+
+      # GitHub pauses schedules in public repos after 60 days without a commit.
+      - name: Keep the schedule running
+        run: |
+          if [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt $(( 50 * 86400 )) ]; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q --allow-empty -m "Keep the 24 BLVD sync running"
+            git push -q origin HEAD:main
+          fi
