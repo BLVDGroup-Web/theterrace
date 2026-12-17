@@ -197,7 +197,7 @@ const FEAT={
  drinks:{h:'featured signatures',s:'made only here, 450 each',hero:['negrotony','mi-alero','sea-of-love'].map(x=>`img/${x}.jpg`),items:[['Rapture','rapture'],['Sabai Sabai','sabai-sabai'],['Negrotony','negrotony'],['Secret Garden','secret-garden'],['240 km/h','240-km-h'],['Mi Alero','mi-alero'],['Sea of Love','sea-of-love']].map(x=>[x[0]+' · 450',`img/${x[1]}.jpg`]),t:'drinks and plates under the open sky on sukhumvit 24',note:'scroll down for a drink'},
  food:{h:'featured plates',s:'from Amore, Beso Beso and Hone',hero:null,items:null,t:'italian, spanish and japanese plates under the open sky',note:'scroll down to eat'}};
 const fp=pick(['WAGYU BEEF & ARRABBIATA','ROMAN CARBONARA','SALMON CRUDO','SELECCIÓN DE IBÉRICOS','TACO DE QUESABIRRIA','ARROZ SECO DE MARISCO','KUSHIYAKI 8','WAGYU FOIE GRAS ROLL','MISO BLACK COD','AMORE TIRAMISU']);
-FEAT.food.items=fp.map(i=>[i[0]+' · '+i[1],i[4]]);FEAT.food.hero=pick(['SALMON CRUDO','ROMAN CARBONARA','ARROZ SECO DE MARISCO']).map(i=>i[4]);
+FEAT.food.items=fp.map(i=>[i[0]+' · '+i[1],i[4]]);FEAT.food.hero=pick(['SCALLOP CARPACCIO','ROMAN CARBONARA','ARROZ SECO DE MARISCO']).map(i=>i[4]).filter(Boolean);
 const nav=document.getElementById('nav'),VIEWS={drinks:S,food:FOOD},ids=v=>VIEWS[v].map(x=>x.id);
 let view='',links=[];
 const io=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}},{rootMargin:'-45% 0px -50% 0px'});
