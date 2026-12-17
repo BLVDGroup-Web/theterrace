@@ -1,12 +1,14 @@
 // Keeps The Terrace menu in step with the 24 BLVD menu (24blvd.menu.24blvd.com).
 //  Drinks: the Terrace mirrors 24 BLVD. Prices and notes follow, new drinks are added
 //          next to their neighbours, drinks taken off 24 BLVD are taken off the Terrace.
-//  Food:   only the dishes the Terrace already carries. Prices follow 24 BLVD, and a
-//          dish renamed or re-described on 24 BLVD is renamed or re-described here.
+//  Food:   only the dishes the Terrace already carries. Prices follow 24 BLVD, a dish
+//          renamed or re-described on 24 BLVD is renamed or re-described here, and a dish
+//          24 BLVD stops selling comes off the Terrace (and goes back in its place if
+//          24 BLVD sells it again). New 24 BLVD dishes are not added.
 // Usage: node sync.mjs --drinks drinks.html --food food.html --site <repo> --state state.json [--log changes.txt]
 import fs from 'node:fs';
 import { parseDrinks, parseFood } from './parse.mjs';
-import { readTerrace, writeTerrace, terraceDrinks, terraceDishes } from './terrace.mjs';
+import { readTerrace, writeTerrace, terraceDrinks, terraceDishes, parkDish, restoreDish, removeDish } from './terrace.mjs';
 
 const arg = k => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : null; };
 const site = arg('site') || '.';
@@ -226,7 +228,8 @@ function saveImage(x) {
 // ---------- food ----------
 const OUTLET = { amore: 'amore', beso: 'beso', hone: 'hone', mama: 'mama', lulu: 'lulu', thai: 'thai', sampao: 'sampao' };
 
-function syncFood(FOOD, items, prevList) {
+function syncFood(FOOD, items, prevList, prevParked) {
+  const parked = (prevParked || []).slice();
   const prevBy = {}, curBy = {};
   for (const p of prevList) (prevBy[p.outlet] = prevBy[p.outlet] || []).push(p);
   for (const c of items) (curBy[c.outlet] = curBy[c.outlet] || []).push(c);
@@ -236,7 +239,7 @@ function syncFood(FOOD, items, prevList) {
     if (n < prevBy[o].length * 0.7) { warn(`24 BLVD food page gave ${n} ${o} dishes (was ${prevBy[o].length}); ${o} left as it is`); skip.add(o); }
   }
   // pair each dish with how it looked last time
-  const pairOf = new Map();
+  const pairOf = new Map(), gone = [];
   for (const [o, plist] of Object.entries(prevBy)) {
     if (skip.has(o)) continue;
     const pool = (curBy[o] || []).slice(), took = new Set();
@@ -244,7 +247,7 @@ function syncFood(FOOD, items, prevList) {
     const rest = plist.filter(p => !pick(p, c => c.cd === p.cd && norm(c.name) === norm(p.name)));
     const rest2 = rest.filter(p => !pick(p, c => norm(c.name) === norm(p.name)));
     const rest3 = rest2.filter(p => !(p.img && pick(p, c => c.img === p.img)));
-    rest3.filter(p => !(p.cd && pick(p, c => c.cd === p.cd))).forEach(p => { if (p.t && p.t.length) say(`Food: ${p.name} is no longer on the 24 BLVD menu (kept on the Terrace)`); });
+    rest3.filter(p => !(p.cd && pick(p, c => c.cd === p.cd))).forEach(p => { if (p.t && p.t.length) gone.push(p); });
   }
 
   const TF = () => terraceDishes(FOOD);
@@ -265,6 +268,20 @@ function syncFood(FOOD, items, prevList) {
       entry.t.push(t.ref[0]);
     }
   }
+  // dishes taken off earlier that 24 BLVD sells again: back in their place (latest first keeps the order)
+  for (let i = parked.length - 1; i >= 0; i--) {
+    const k = parked[i];
+    if (skip.has(k.outlet)) continue;
+    const ci = items.findIndex(c => c.outlet === k.outlet && (norm(c.name) === norm(k.name) || (k.img && c.img === k.img)));
+    if (ci < 0) continue;
+    parked.splice(i, 1);
+    if (TF().some(t => inPool(t, k.outlet) && norm(t.name) === norm(k.item[0]))) continue;   // already back by hand
+    const ref = restoreDish(FOOD, k);
+    linked.add(ref);
+    say(`Food: ${ref[0]} is on the 24 BLVD menu again, back on the Terrace`);
+    apply(TF().find(t => t.ref === ref), items[ci], null);
+    next[ci].t.push(ref[0]);
+  }
   // dishes on the Terrace not linked yet (first run, or added by hand): link by name
   for (const t of TF()) {
     if (linked.has(t.ref)) continue;
@@ -274,7 +291,15 @@ function syncFood(FOOD, items, prevList) {
     apply(t, items[ci], null);
     next[ci].t.push(t.ref[0]);
   }
-  return next;
+  // dishes 24 BLVD no longer sells
+  for (const p of gone) for (const tn of p.t) {
+    const t = TF().find(t => inPool(t, p.outlet) && !linked.has(t.ref) && norm(t.name) === norm(tn));
+    if (!t) continue;
+    parked.push({ outlet: p.outlet, cd: p.cd, name: p.name, img: p.img, ...parkDish(FOOD, t) });
+    removeDish(FOOD, t);
+    say(`Food: removed ${t.name} (${t.rest}${t.sec ? ' · ' + t.sec : ''}), no longer on the 24 BLVD menu`);
+  }
+  return { next, parked };
 }
 
 function apply(t, c, p) {
@@ -299,12 +324,12 @@ const state = statePath && fs.existsSync(statePath) ? JSON.parse(fs.readFileSync
 const t = readTerrace(site);
 const drinksHtml = arg('drinks') && fs.readFileSync(arg('drinks'), 'utf8');
 const foodHtml = arg('food') && fs.readFileSync(arg('food'), 'utf8');
-const next = { drinks: state.drinks, food: state.food };
+const next = { drinks: state.drinks, food: state.food, parked: state.parked || [] };
 if (drinksHtml) next.drinks = syncDrinks(t.S, parseDrinks(drinksHtml), state.drinks || {});
-if (foodHtml) next.food = syncFood(t.FOOD, parseFood(foodHtml), state.food || []);
+if (foodHtml) ({ next: next.food, parked: next.parked } = syncFood(t.FOOD, parseFood(foodHtml), state.food || [], state.parked || []));
 const changed = writeTerrace(site, t);
 if (statePath) {
-  const out = JSON.stringify({ note: 'Last seen 24 BLVD menu and its links to the Terrace. Written by sync.mjs.', drinks: next.drinks, food: next.food }, null, 1);
+  const out = JSON.stringify({ note: 'Last seen 24 BLVD menu and its links to the Terrace. Written by sync.mjs.', drinks: next.drinks, food: next.food, parked: next.parked }, null, 1);
   if (!fs.existsSync(statePath) || fs.readFileSync(statePath, 'utf8') !== out) fs.writeFileSync(statePath, out);
 }
 const n = log.length;
