@@ -5,7 +5,8 @@ name: Sync from 24 BLVD menu
 # prices and names. The rules live in .github/sync/sync.mjs.
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    # off the top of the hour, when GitHub is busiest and tends to skip runs
+    - cron: '2,7,12,17,22,27,32,37,42,47,52,57 * * * *'
   workflow_dispatch:
 
 permissions:
