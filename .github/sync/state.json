@@ -1,6 +1,54 @@
 {
  "note": "Last seen 24 BLVD menu and its links to the Terrace. Written by sync.mjs.",
  "drinks": {
+  "special/SPIRITS BY THE BOTTLE/suntory toki": {
+   "terr": "Suntory Toki",
+   "cat": "special",
+   "blk": "Spirits by the bottle",
+   "kind": "card",
+   "tag": "JAPANESE WHISKY",
+   "d": ""
+  },
+  "special/SPIRITS BY THE BOTTLE/suntory toki#2": {
+   "terr": "Suntory Toki",
+   "cat": "special",
+   "blk": "Spirits by the bottle",
+   "kind": "card",
+   "tag": "JAPANESE WHISKY",
+   "d": ""
+  },
+  "special/SPIRITS BY THE BOTTLE/roku gin": {
+   "terr": "Roku Gin",
+   "cat": "special",
+   "blk": "Spirits by the bottle",
+   "kind": "card",
+   "tag": "JAPANESE GIN",
+   "d": ""
+  },
+  "special/SPIRITS BY THE BOTTLE/roku gin#2": {
+   "terr": "Roku Gin",
+   "cat": "special",
+   "blk": "Spirits by the bottle",
+   "kind": "card",
+   "tag": "JAPANESE GIN",
+   "d": ""
+  },
+  "special/SPIRITS BY THE BOTTLE/hibiki harmony": {
+   "terr": "Hibiki Harmony",
+   "cat": "special",
+   "blk": "Spirits by the bottle",
+   "kind": "card",
+   "tag": "JAPANESE WHISKY",
+   "d": ""
+  },
+  "special/SPIRITS BY THE BOTTLE/hibiki harmony#2": {
+   "terr": "Hibiki Harmony",
+   "cat": "special",
+   "blk": "Spirits by the bottle",
+   "kind": "card",
+   "tag": "JAPANESE WHISKY",
+   "d": ""
+  },
   "cocktails/classic/whisky sour": {
    "terr": "Whisky Sour",
    "cat": "cocktails",
@@ -4798,7 +4846,7 @@
    "cd": "01",
    "name": "Margherita Pizza",
    "img": "",
-   "d": "Salsa di pomodoro (Italian tomato sauce), fior di latte mozzarella, fresh Italian basil, cherry tomatoes, Parmigiano Reggiano, extra virgin olive oil.",
+   "d": "Salsa di pomodoro (Italian tomato sauce), fior di latte mozzarella, fresh Italian basil, cherry tomatoes, Parmigiano Reggiano.",
    "t": [
     "Margherita Pizza"
    ]
@@ -4808,7 +4856,7 @@
    "cd": "02",
    "name": "Frutti di Mare Pizza",
    "img": "",
-   "d": "Salsa ai frutti di mare infused with spicy Calabrian 'nduja, shrimp, squid, mussels, wild rocket leaves, cherry tomatoes, fresh lemon slice, extra virgin olive oil.",
+   "d": "Salsa ai frutti di mare infused with spicy Calabrian 'nduja, shrimp, squid, mussels, wild rocket leaves, cherry tomatoes, fresh lemon slice.",
    "t": [
     "Frutti di Mare Pizza"
    ]
@@ -4878,7 +4926,7 @@
    "cd": "09",
    "name": "Pizza Corona",
    "img": "",
-   "d": "Salsa di pomodoro (Italian tomato sauce), cherry tomatoes, creamy Pugliese burrata, wild rocket leaves, prosciutto di Parma, Parmigiano Reggiano, extra virgin olive oil.",
+   "d": "Salsa di pomodoro (Italian tomato sauce), cherry tomatoes, creamy Pugliese burrata, wild rocket leaves, prosciutto di Parma, Parmigiano Reggiano.",
    "t": [
     "Pizza Corona"
    ]
@@ -4898,7 +4946,7 @@
    "cd": "11",
    "name": "Pepperoni Pizza",
    "img": "",
-   "d": "Salsa di pomodoro (Italian tomato sauce), fior di latte mozzarella, crispy pepperoni, Parmigiano Reggiano, extra virgin olive oil.",
+   "d": "Salsa di pomodoro (Italian tomato sauce), fior di latte mozzarella, crispy pepperoni, Parmigiano Reggiano.",
    "t": [
     "Pepperoni Pizza"
    ]
@@ -4908,7 +4956,7 @@
    "cd": "12",
    "name": "Buffalo Pizza",
    "img": "",
-   "d": "Salsa di pomodoro (Italian tomato sauce), imported Mozzarella di Bufala, cherry tomatoes, fresh Italian basil, Parmigiano Reggiano, extra virgin olive oil.",
+   "d": "Salsa di pomodoro (Italian tomato sauce), imported Mozzarella di Bufala, cherry tomatoes, fresh Italian basil, Parmigiano Reggiano.",
    "t": [
     "Buffalo Pizza"
    ]
@@ -4938,7 +4986,7 @@
    "cd": "15",
    "name": "Mortadella e Pizza",
    "img": "",
-   "d": "Salsa di pomodoro (Italian tomato sauce), fior di latte mozzarella, sliced Italian mortadella, marinated artichoke slices, cracked black pepper, fresh basil, extra virgin olive oil.",
+   "d": "Salsa di pomodoro (Italian tomato sauce), fior di latte mozzarella, sliced Italian mortadella, marinated artichoke slices, cracked black pepper, fresh basil.",
    "t": [
     "Mortadella e Pizza"
    ]
