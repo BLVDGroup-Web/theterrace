@@ -107,6 +107,15 @@ const getDesc = r => { const o = r.find(v => typeof v === 'object'); return o ? 
 
 function syncDrinks(S, items, prev) {
   items = items.filter(x => !SKIP_SECS.has(x.sec));
+  // The same drink listed more than once in a block with different price headings
+  // (e.g. "1 bottle" and "2 bottles" promo cards): one Terrace row carrying all its prices.
+  const byName = new Map();
+  items = items.filter(x => {
+    const k = `${x.sec}/${x.blk}/${norm(x.name)}`, m = byName.get(k);
+    if (m && x.prices.every(p => p.l && !m.prices.some(q => nlab(q.l) === nlab(p.l)))) { m.prices = [...m.prices, ...x.prices]; return false; }
+    if (!m) byName.set(k, x = Object.assign(x, { prices: x.prices.slice() }));
+    return true;
+  });
   const seen = {};
   for (const x of items) { let k = `${x.sec}/${x.blk}/${norm(x.name)}`; seen[k] = (seen[k] || 0) + 1; x.k = seen[k] > 1 ? `${k}#${seen[k]}` : k; }
   const prevN = Object.keys(prev).length;
@@ -143,8 +152,9 @@ function syncDrinks(S, items, prev) {
   const cur = new Set(items.map(x => x.k));
   for (const [k, p] of Object.entries(prev)) {
     if (cur.has(k)) continue;
-    const t = TD.find(t => t.cat === p.cat && t.blk === p.blk && norm(t.name) === norm(p.terr)) || TD.find(t => !used.has(t.ref) && norm(t.name) === norm(p.terr));
-    if (!t || used.has(t.ref)) continue;
+    const t = TD.find(t => !used.has(t.ref) && t.cat === p.cat && t.blk === p.blk && norm(t.name) === norm(p.terr)) || TD.find(t => !used.has(t.ref) && norm(t.name) === norm(p.terr));
+    if (!t) continue;
+    used.add(t.ref);
     const list = t.kind === 'card' ? t.holder[1] : t.holder.r;
     list.splice(list.indexOf(t.ref), 1);
     say(`Drinks: removed ${t.name} (${t.blk})`);
