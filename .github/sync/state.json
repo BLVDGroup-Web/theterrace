@@ -9,14 +9,6 @@
    "tag": "JAPANESE WHISKY",
    "d": ""
   },
-  "special/SPIRITS BY THE BOTTLE/suntory toki#2": {
-   "terr": "Suntory Toki",
-   "cat": "special",
-   "blk": "Spirits by the bottle",
-   "kind": "card",
-   "tag": "JAPANESE WHISKY",
-   "d": ""
-  },
   "special/SPIRITS BY THE BOTTLE/roku gin": {
    "terr": "Roku Gin",
    "cat": "special",
@@ -25,23 +17,7 @@
    "tag": "JAPANESE GIN",
    "d": ""
   },
-  "special/SPIRITS BY THE BOTTLE/roku gin#2": {
-   "terr": "Roku Gin",
-   "cat": "special",
-   "blk": "Spirits by the bottle",
-   "kind": "card",
-   "tag": "JAPANESE GIN",
-   "d": ""
-  },
   "special/SPIRITS BY THE BOTTLE/hibiki harmony": {
-   "terr": "Hibiki Harmony",
-   "cat": "special",
-   "blk": "Spirits by the bottle",
-   "kind": "card",
-   "tag": "JAPANESE WHISKY",
-   "d": ""
-  },
-  "special/SPIRITS BY THE BOTTLE/hibiki harmony#2": {
    "terr": "Hibiki Harmony",
    "cat": "special",
    "blk": "Spirits by the bottle",
