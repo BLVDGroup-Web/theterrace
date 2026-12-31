@@ -65,6 +65,17 @@ export function parseFood(html) {
   for (const panel of root.querySelectorAll('section.panel')) {
     const outlet = OUTLETS[panel.id];
     if (!outlet) continue;
+    // mama donna's printed-menu layout: number, name, description, one price per size
+    for (const el of panel.querySelectorAll('article.mdi')) {
+      const h4 = el.querySelector('h4'), sec = el.closest('section.sec'), img = el.querySelector('.mdp img');
+      const name = h4 ? h4.childNodes.filter(n => !(n.classList && n.classList.contains('mdn'))).map(n => n.text).join('').replace(/\s+/g, ' ').trim() : '';
+      if (!name) continue;
+      items.push({
+        outlet, sec: sec ? sec.id : '', cd: txt(el.querySelector('.mdn')), name,
+        p: el.querySelectorAll('.mdpz').map(z => own(z).replace(/[^\d,]/g, '')).filter(Boolean),
+        d: txt(el.querySelector('.mdd')), img: img ? img.getAttribute('src').replace(/\?.*$/, '') : ''
+      });
+    }
     for (const el of panel.querySelectorAll('article.dish, li.row')) {
       if (el.classList.contains('rh')) continue;
       const sec = el.closest('section.sec');

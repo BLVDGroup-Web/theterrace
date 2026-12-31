@@ -3205,22 +3205,6 @@
   },
   {
    "outlet": "hone",
-   "cd": "E49",
-   "name": "TRUFFLE FRIES",
-   "img": "img/hn/h049.webp",
-   "d": "",
-   "t": []
-  },
-  {
-   "outlet": "hone",
-   "cd": "E50",
-   "name": "POTATO WEDGES",
-   "img": "img/hn/h050.webp",
-   "d": "",
-   "t": []
-  },
-  {
-   "outlet": "hone",
    "cd": "E51",
    "name": "CRUNCHY SPICY SALMON",
    "img": "img/hn/h051.webp",
@@ -3902,22 +3886,6 @@
    "cd": "b04",
    "name": "SHIRAUO KARAAGE",
    "img": "img/hm/b04.webp",
-   "d": "",
-   "t": []
-  },
-  {
-   "outlet": "hone",
-   "cd": "b05",
-   "name": "TRUFFLE FRIES",
-   "img": "img/hm/b05.webp",
-   "d": "",
-   "t": []
-  },
-  {
-   "outlet": "hone",
-   "cd": "b06",
-   "name": "POTATO WEDGES",
-   "img": "img/hm/b06.webp",
    "d": "",
    "t": []
   },
@@ -4819,192 +4787,152 @@
   },
   {
    "outlet": "mama",
-   "cd": "01",
-   "name": "Margherita Pizza",
-   "img": "",
-   "d": "Salsa di pomodoro (Italian tomato sauce), fior di latte mozzarella, fresh Italian basil, cherry tomatoes, Parmigiano Reggiano.",
+   "cd": "1",
+   "name": "Margherita",
+   "img": "img/md/c01.webp",
+   "d": "Classic Italian tomato sauce, fior di latte mozzarella, fresh basil and extra virgin olive oil.",
    "t": [
-    "Margherita Pizza"
+    "Margherita"
    ]
   },
   {
    "outlet": "mama",
-   "cd": "02",
-   "name": "Frutti di Mare Pizza",
-   "img": "",
-   "d": "Salsa ai frutti di mare infused with spicy Calabrian 'nduja, shrimp, squid, mussels, wild rocket leaves, cherry tomatoes, fresh lemon slice.",
+   "cd": "2",
+   "name": "Prosciutto e Funghi",
+   "img": "img/md/c02.webp",
+   "d": "Italian tomato sauce, fior di latte mozzarella, premium imported cooked ham and sautéed mushrooms.",
    "t": [
-    "Frutti di Mare Pizza"
+    "Prosciutto e Funghi"
    ]
   },
   {
    "outlet": "mama",
-   "cd": "03",
+   "cd": "3",
+   "name": "Capricciosa",
+   "img": "img/md/c03.webp",
+   "d": "Italian tomato sauce, fior di latte mozzarella, premium cooked ham, mushrooms, artichokes and black olives.",
+   "t": [
+    "Capricciosa"
+   ]
+  },
+  {
+   "outlet": "mama",
+   "cd": "4",
+   "name": "Quattro Formaggi",
+   "img": "img/md/c04.webp",
+   "d": "A rich four-cheese combination of fior di latte mozzarella, buffalo mozzarella, Gorgonzola and aged Pecorino Romano.",
+   "t": [
+    "Quattro Formaggi"
+   ]
+  },
+  {
+   "outlet": "mama",
+   "cd": "5",
+   "name": "Salsiccia e Cipolla Rossa",
+   "img": "img/md/c05.webp",
+   "d": "A creamy white base, Italian sausage, fior di latte mozzarella, sweet red onion and fresh rocket.",
+   "t": [
+    "Salsiccia e Cipolla Rossa"
+   ]
+  },
+  {
+   "outlet": "mama",
+   "cd": "6",
+   "name": "Mortadella e Pistacchio",
+   "img": "img/md/c06.webp",
+   "d": "A delicate white base, fior di latte mozzarella, premium Italian mortadella, fresh stracciatella and pistachio cream, finished with crushed pistachios and fresh herb oil.",
+   "t": [
+    "Mortadella e Pistacchio"
+   ]
+  },
+  {
+   "outlet": "mama",
+   "cd": "7",
+   "name": "Tor’s Favorite",
+   "img": "img/md/c07.webp",
+   "d": "Italian tomato sauce, fior di latte mozzarella, spicy pepperoni, fresh jalapeños, homemade chilli oil and a touch of honey.",
+   "t": [
+    "Tor’s Favorite"
+   ]
+  },
+  {
+   "outlet": "mama",
+   "cd": "8",
+   "name": "’Nduja, Pesto e Roasted Peppers",
+   "img": "img/md/c08.webp",
+   "d": "A creamy white base, fior di latte mozzarella, spicy Calabrian ’nduja, fresh basil pesto, roasted red peppers and Taleggio cheese.",
+   "t": [
+    "’Nduja, Pesto e Roasted Peppers"
+   ]
+  },
+  {
+   "outlet": "mama",
+   "cd": "9",
+   "name": "Burrata, Prosciutto e Pomodori",
+   "img": "img/md/c09.webp",
+   "d": "Italian tomato sauce, fresh mozzarella, Italian prosciutto, cherry tomatoes, sun-dried tomatoes, fresh burrata, rocket and raspberries.",
+   "t": [
+    "Burrata, Prosciutto e Pomodori"
+   ]
+  },
+  {
+   "outlet": "mama",
+   "cd": "10",
    "name": "Tartufo e Funghi",
-   "img": "",
-   "d": "Crema al Parmigiano (white Parmesan cream sauce), fior di latte mozzarella, sautéed champignon mushrooms, black truffle paste, shaved Parmigiano Reggiano.",
+   "img": "img/md/c10.webp",
+   "d": "A delicate white base, fior di latte mozzarella, porcini mushrooms, black truffle paste and Parmesan, finished with a rich egg yolk and aromatic truffle oil.",
    "t": [
     "Tartufo e Funghi"
    ]
   },
   {
    "outlet": "mama",
-   "cd": "04",
-   "name": "Quattro Formaggi Pizza",
-   "img": "",
-   "d": "Crema al Pecorino (Pecorino cream sauce), fior di latte mozzarella, gorgonzola, Parmigiano Reggiano, creamy stracciatella, wildflower honey drizzle, cracked black pepper, crispy bread.",
-   "t": [
-    "Quattro Formaggi Pizza"
-   ]
-  },
-  {
-   "outlet": "mama",
-   "cd": "05",
-   "name": "Carbonara Pizza",
-   "img": "",
-   "d": "Crema al Pecorino (white Pecorino cream sauce), fior di latte mozzarella, crispy cured guanciale, rich egg yolk, Pecorino Romano, Parmigiano Reggiano, cracked black pepper.",
-   "t": [
-    "Carbonara Pizza"
-   ]
-  },
-  {
-   "outlet": "mama",
-   "cd": "06",
-   "name": "Salame Napoli Pizza",
-   "img": "",
-   "d": "Salsa di pomodoro (Italian tomato sauce), fior di latte mozzarella, spicy Italian salami, Parmigiano Reggiano, house-infused chili oil.",
-   "t": [
-    "Salame Napoli Pizza"
-   ]
-  },
-  {
-   "outlet": "mama",
-   "cd": "07",
-   "name": "Alle Vongole Pizza",
-   "img": "",
-   "d": "Velvety white cream cheese sauce, slow-roasted garlic confit, fresh clams, cherry tomatoes, house chili oil, fresh Italian parsley.",
-   "t": [
-    "Alle Vongole Pizza"
-   ]
-  },
-  {
-   "outlet": "mama",
-   "cd": "08",
-   "name": "Diavola Pizza",
-   "img": "",
-   "d": "Salsa di pomodoro (Italian tomato sauce), fior di latte mozzarella, Italian salami, spicy Calabrian 'nduja, sliced red onion, Parmigiano Reggiano, house chili oil.",
-   "t": [
-    "Diavola Pizza"
-   ]
-  },
-  {
-   "outlet": "mama",
-   "cd": "09",
-   "name": "Pizza Corona",
-   "img": "",
-   "d": "Salsa di pomodoro (Italian tomato sauce), cherry tomatoes, creamy Pugliese burrata, wild rocket leaves, prosciutto di Parma, Parmigiano Reggiano.",
-   "t": [
-    "Pizza Corona"
-   ]
-  },
-  {
-   "outlet": "mama",
-   "cd": "10",
-   "name": "Tom Yum Seafood Pizza",
-   "img": "",
-   "d": "Aromatic Thai tom yum sauce, fior di latte mozzarella, shrimp, squid, house chili oil, sliced long red chili.",
-   "t": [
-    "Tom Yum Seafood Pizza"
-   ]
-  },
-  {
-   "outlet": "mama",
    "cd": "11",
-   "name": "Pepperoni Pizza",
-   "img": "",
-   "d": "Salsa di pomodoro (Italian tomato sauce), fior di latte mozzarella, crispy pepperoni, Parmigiano Reggiano.",
+   "name": "Tom Yum Kung",
+   "img": "img/md/c11.webp",
+   "d": "Our Thai-inspired pizza. Creamy Tom Yum base, fior di latte mozzarella, thinly sliced prawns, aromatic kaffir lime leaves, Thai basil, crispy holy basil and pandan leaves, fresh and crispy chilli and a touch of homemade chilli oil, served with fresh lime.",
    "t": [
-    "Pepperoni Pizza"
+    "Tom Yum Kung"
    ]
   },
   {
    "outlet": "mama",
    "cd": "12",
-   "name": "Buffalo Pizza",
-   "img": "",
-   "d": "Salsa di pomodoro (Italian tomato sauce), imported Mozzarella di Bufala, cherry tomatoes, fresh Italian basil, Parmigiano Reggiano.",
+   "name": "Marinara Piccante",
+   "img": "img/md/c12.webp",
+   "d": "Classic Italian tomato sauce, fresh garlic, oregano and extra virgin olive oil, finished with Cantabrian anchovies, Basque green piparras, homemade chilli oil and a sprinkle of chilli flakes.",
    "t": [
-    "Buffalo Pizza"
+    "Marinara Piccante"
    ]
   },
   {
    "outlet": "mama",
    "cd": "13",
-   "name": "Pesto Pizza",
-   "img": "",
-   "d": "Genovese basil pesto sauce, fior di latte mozzarella, sliced Italian mortadella, fresh basil leaves, crushed pistachio nuts.",
+   "name": "Diavola",
+   "img": "img/md/c13.webp",
+   "d": "Italian tomato sauce, fior di latte mozzarella, spicy pepperoni and red onion, finished with homemade chilli oil and chilli flakes.",
    "t": [
-    "Pesto Pizza"
+    "Diavola"
    ]
   },
   {
    "outlet": "mama",
    "cd": "14",
-   "name": "Salsiccia Pizza",
-   "img": "",
-   "d": "Salsa di pomodoro (Italian tomato sauce), fior di latte mozzarella, seasoned Italian pork sausage, shiitake mushrooms, chili flakes, fresh basil leaves.",
+   "name": "Carbonara",
+   "img": "img/md/c14.webp",
+   "d": "A creamy white base, fior di latte mozzarella, crispy guanciale, rich egg yolk, black pepper and grated cheese.",
    "t": [
-    "Salsiccia Pizza"
+    "Carbonara"
    ]
   },
   {
    "outlet": "mama",
    "cd": "15",
-   "name": "Mortadella e Pizza",
-   "img": "",
-   "d": "Salsa di pomodoro (Italian tomato sauce), fior di latte mozzarella, sliced Italian mortadella, marinated artichoke slices, cracked black pepper, fresh basil.",
+   "name": "Pizza Dolce",
+   "img": "img/md/c15.webp",
+   "d": "Our sweet pizza. Nutella, whipped Chantilly cream, banana and grated white chocolate, finished with pistachios and fresh mint.",
    "t": [
-    "Mortadella e Pizza"
-   ]
-  },
-  {
-   "outlet": "mama",
-   "cd": "01",
-   "name": "Asparagus Salad with Anchovy & Garlic Dressing",
-   "img": "",
-   "d": "Chargrilled green asparagus, marinated white anchovy fillets, shaved Parmigiano Reggiano, toasted crispy bread, roasted garlic dressing.",
-   "t": [
-    "Asparagus Salad with Anchovy & Garlic Dressing"
-   ]
-  },
-  {
-   "outlet": "mama",
-   "cd": "02",
-   "name": "Rucola e Parmigiano Salad",
-   "img": "",
-   "d": "Wild rocket leaves, cherry tomatoes, shaved Parmigiano Reggiano, pistachio nuts, aged balsamic & lemon extra virgin olive oil dressing.",
-   "t": [
-    "Rucola e Parmigiano Salad"
-   ]
-  },
-  {
-   "outlet": "mama",
-   "cd": "03",
-   "name": "Insalata di Mare (Italian Seafood Salad)",
-   "img": "",
-   "d": "Poached prawns, tender squid, garlic, crisp celery, cherry tomatoes, fresh lemon & herb extra virgin olive oil dressing.",
-   "t": [
-    "Insalata di Mare (Italian Seafood Salad)"
-   ]
-  },
-  {
-   "outlet": "mama",
-   "cd": "01",
-   "name": "Montanara 3 Gusti",
-   "img": "",
-   "d": "Golden-fried Neapolitan pizza dough served in three styles: 1) Salsa al pomodoro, 2) Beef tartare & creamy stracciatella cheese, 3) Italian mortadella & sautéed broccoli.",
-   "t": [
-    "Montanara 3 Gusti"
+    "Pizza Dolce"
    ]
   }
  ],
